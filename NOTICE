@@ -1,0 +1,22 @@
+word-pdf-generator
+Copyright 2026 The word-pdf-generator Authors
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+--------------------------------------------------------------------------------
+Third-party components
+
+This product depends on the following third-party libraries. They are resolved
+as Maven dependencies at build time and are NOT bundled into this project's
+source code. Each remains under its own license:
+
+  Apache POI (poi-ooxml)          Apache License 2.0
+  docx4j (plutext)                Apache License 2.0
+  Apache PDFBox                   Apache License 2.0
+  Bouncy Castle                   Bouncy Castle Licence (MIT-style)
+  SLF4J                           MIT License
+
+Test-only dependencies:
+
+  JUnit 5 (Jupiter)               Eclipse Public License 2.0
