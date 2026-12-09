@@ -29,18 +29,6 @@
     最终 .pdf
 ```
 
-引入依赖（发布到私有 Maven 仓库后，组件自身会把需要的开源依赖一起带进来）：
-
-```xml
-<dependency>
-    <groupId>org.astec</groupId>
-    <artifactId>word-pdf-generator</artifactId>
-    <version>1.0.0</version>
-</dependency>
-```
-
-> 本地想先跑起来：项目根目录执行 `mvn clean test`，产物生成在 `target/test-output/`；手动示例见文末 [第 9 节](#9-命令行示例入口)。
-
 ### 性能与预热
 
 首次转换包含 JVM 类加载、系统字体扫描和 FOP 初始化，约 10～13 秒；同一 JVM 内后续每份约 1.5～2 秒。**慢的是一次性初始化，不是 `new` 对象**——所以 Web 服务要在启动阶段预热一次，让第一单也快：
@@ -65,7 +53,7 @@ public class PdfWarmUp implements ApplicationRunner {
 }
 ```
 
-默认使用更快的非 XSL 转换路径，NCD 提单实测与原 XSL 路径逐像素一致。若遇到特殊模板排版差异，可切回兼容模式：
+默认使用更快的非 XSL 转换路径。若遇到特殊模板排版差异，可切回兼容模式：
 
 ```java
 new WordToPdfGenerator(new Docx4jPdfConverter().setXslCompatibleMode(true));
